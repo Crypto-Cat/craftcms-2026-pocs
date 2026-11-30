@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Craft CMS unauthenticated GraphQL eager-load SQL injection (GHSA-mjj9-pjh4-r48g).
+"""Craft CMS unauthenticated GraphQL eager-load SQL injection (CVE-2026-123491).
 
 An anonymous GraphQL query hangs a `select` map off an eager-loadable field the
 public schema never exposes. The arguments are merged into the eager-load plan's
@@ -9,7 +9,7 @@ any value containing a parenthesis as raw SQL.
 Reads are blind, because the executor drops the unknown field from the response, so
 this uses the SQL error state as a boolean oracle and binary-searches each character.
 Needs a public schema granting anonymous read of a section or an asset volume but not
-user groups, and MySQL. Fixed in Craft 5.11.2 and 4.18.9.
+user groups, and MySQL. Fixed in Craft 5.11.2 and 4.18.9 (GHSA-mjj9-pjh4-r48g).
 """
 
 import argparse
@@ -197,7 +197,7 @@ def main():
     if args.no_color:
         disable_color()
 
-    banner("unauthenticated GraphQL eager-load SQL injection  ·  GHSA-mjj9-pjh4-r48g")
+    banner("unauthenticated GraphQL eager-load SQL injection  ·  CVE-2026-123491")
 
     session = requests.Session()
     session.verify = not args.insecure
